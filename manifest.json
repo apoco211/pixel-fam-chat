@@ -1,12 +1,12 @@
 {
   "name": "pixel-fam-chat",
   "short_name": "pixel-fam-ch",
-  "description": "pixel-fam-chat - ✨ #10b981 테마",
+  "description": "pixel-fam-chat - 👾 #ff9f43 테마",
   "start_url": "./index.html",
   "display": "standalone",
   "scope": "./",
   "background_color": "#ffffff",
-  "theme_color": "#10b981",
+  "theme_color": "#ff9f43",
   "icons": [
     {
       "src": "./icon-192.png",
