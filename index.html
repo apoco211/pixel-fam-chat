@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>pixel-fam-chat</title>
+  <title>우리집 타운 - 가족 말풍선 채팅</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
       --bg-grass: #e8f3e8;
       --bg-grid: rgba(95, 141, 95, 0.08);
-      --panel-bg: rgba(255, 255, 255, 0.94);
+      --panel-bg: rgba(255, 255, 255, 0.95);
       --primary: #3b82f6;
       --primary-dark: #2563eb;
       --text-main: #1e293b;
@@ -29,6 +29,7 @@
       background-color: var(--bg-grass);
       color: var(--text-main);
       height: 100dvh;
+      width: 100%;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -182,6 +183,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .online-dot {
@@ -189,6 +191,7 @@
       height: 9px;
       border-radius: 50%;
       background: #22c55e;
+      flex-shrink: 0;
     }
 
     .log-toggle-btn {
@@ -202,6 +205,7 @@
       font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* 게임 맵 영역 */
@@ -221,36 +225,37 @@
     /* 공간 구역 장식 (거실, 식탁, 정원) */
     .zone {
       position: absolute;
-      border-radius: 28px;
-      padding: 12px 16px;
+      border-radius: 26px;
+      padding: 12px 14px;
       font-size: 0.8rem;
       font-weight: 700;
-      color: rgba(30, 41, 59, 0.45);
+      color: rgba(30, 41, 59, 0.52);
       pointer-events: none;
-      border: 2px dashed rgba(30, 41, 59, 0.12);
+      border: 2px dashed rgba(30, 41, 59, 0.14);
+      white-space: nowrap;
     }
 
     .zone-living {
-      top: 12%;
-      left: 8%;
-      width: 42%;
-      height: 34%;
-      background: rgba(254, 243, 199, 0.55);
+      top: 10%;
+      left: 5%;
+      width: 44%;
+      height: 30%;
+      background: rgba(254, 243, 199, 0.58);
     }
 
     .zone-kitchen {
-      top: 14%;
-      right: 8%;
-      width: 36%;
+      top: 10%;
+      right: 5%;
+      width: 41%;
       height: 30%;
-      background: rgba(224, 242, 254, 0.55);
+      background: rgba(224, 242, 254, 0.58);
     }
 
     .zone-garden {
-      bottom: 18%;
-      left: 14%;
-      width: 72%;
-      height: 28%;
+      bottom: 20%;
+      left: 8%;
+      width: 84%;
+      height: 26%;
       background: rgba(220, 252, 231, 0.65);
     }
 
@@ -297,14 +302,18 @@
       transition: filter 0.2s;
     }
 
+    .character.is-me {
+      z-index: 12;
+    }
+
     .character.nearby .char-body {
       box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 6px 14px rgba(0,0,0,0.16);
     }
 
     .char-range {
       position: absolute;
-      width: 280px;
-      height: 280px;
+      width: 290px;
+      height: 290px;
       border-radius: 50%;
       border: 1.5px dashed rgba(59, 130, 246, 0.28);
       background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, rgba(59,130,246,0) 70%);
@@ -343,7 +352,7 @@
     /* 머리 위 말풍선 */
     .speech-bubble {
       position: absolute;
-      bottom: 76px;
+      bottom: 78px;
       background: #fff;
       color: var(--text-main);
       padding: 9px 14px;
@@ -361,7 +370,7 @@
       opacity: 0;
       transform: translateY(6px) scale(0.95);
       transition: opacity 0.2s, transform 0.2s;
-      z-index: 15;
+      z-index: 20;
     }
 
     .speech-bubble.show {
@@ -383,14 +392,15 @@
     /* 하단 대화 입력 바 */
     .bottom-bar {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 12px;
       right: 12px;
       max-width: 560px;
+      width: calc(100% - 24px);
       margin: 0 auto;
       background: var(--panel-bg);
       border-radius: 20px;
-      padding: 10px 12px;
+      padding: 10px;
       box-shadow: var(--shadow);
       z-index: 25;
       display: flex;
@@ -414,15 +424,20 @@
 
     .input-row {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
     }
 
     .input-row input {
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
       border: 1.5px solid #e2e8f0;
       border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.92rem;
       outline: none;
       background: #f8fafc;
     }
@@ -433,14 +448,16 @@
     }
 
     .send-btn {
+      flex: 0 0 auto;
       border: none;
       border-radius: 14px;
-      padding: 0 18px;
+      padding: 10px 14px;
       background: var(--primary);
       color: #fff;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .send-btn:disabled {
@@ -454,7 +471,8 @@
       top: 56px;
       right: 12px;
       width: 290px;
-      max-height: 52dvh;
+      max-width: calc(100vw - 24px);
+      max-height: 50dvh;
       background: var(--panel-bg);
       border-radius: 18px;
       box-shadow: var(--shadow);
@@ -494,7 +512,6 @@
       margin-right: 4px;
     }
   </style>
-<meta name="apple-mobile-web-app-title" content="pixel-fam-chat">
 </head>
 <body>
 
@@ -573,9 +590,9 @@
   </form>
 
   <script>
-    // 설정 및 상태
-    const TALK_RADIUS = 145; // 대화 가능 반경 (px)
-    const MOVE_SPEED = 3.4;  // 이동 속도
+    const TALK_RADIUS = 145;     // 대화 가능 반경 (px)
+    const MOVE_SPEED = 3.4;      // 내 캐릭터 이동 속도
+    const MIN_SEP_DIST = 68;     // 캐릭터끼리 최소 유지 거리 (겹침 방지)
 
     let selectedEmoji = '🧔';
     let selectedColor = '#2563eb';
@@ -590,7 +607,6 @@
     const sendBtn = document.getElementById('sendBtn');
     const proximityHint = document.getElementById('proximityHint');
 
-    // 내 캐릭터와 가족 NPC(실시간 연동 전 테스트용) 데이터
     const me = {
       id: 'me',
       name: '아빠',
@@ -623,10 +639,10 @@
         name: '첫째',
         emoji: '👦',
         color: '#16a34a',
-        x: 160,
-        y: 480,
-        targetX: 160,
-        targetY: 480,
+        x: 140,
+        y: 360,
+        targetX: 140,
+        targetY: 360,
         replies: ['아빠! 이거 봐봐요!', '오늘 학교에서 재밌는 일 있었어요!', '같이 놀아요~'],
         bubbleTimer: null,
         el: null
@@ -636,15 +652,34 @@
         name: '둘째',
         emoji: '🧒',
         color: '#d97706',
-        x: 360,
-        y: 460,
-        targetX: 360,
-        targetY: 460,
+        x: 320,
+        y: 440,
+        targetX: 320,
+        targetY: 440,
         replies: ['헤헤 안녕!', '나 여기 숨었지롱~', '이야기 해주세요!'],
         bubbleTimer: null,
         el: null
       }
     ];
+
+    // 화면 여백 기준 이동 가능 범위 계산 (상단 상태바·하단 입력창·말풍선 고려)
+    function getBounds() {
+      const w = mapArea.clientWidth;
+      const h = mapArea.clientHeight;
+      return {
+        w,
+        h,
+        minX: 44,
+        maxX: Math.max(80, w - 44),
+        minY: 130,
+        maxY: Math.max(180, h - 135)
+      };
+    }
+
+    function clampToBounds(person, bounds) {
+      person.x = Math.max(bounds.minX, Math.min(bounds.maxX, person.x));
+      person.y = Math.max(bounds.minY, Math.min(bounds.maxY, person.y));
+    }
 
     // 모달 버튼 이벤트
     document.querySelectorAll('.avatar-btn').forEach(btn => {
@@ -669,18 +704,19 @@
       me.emoji = selectedEmoji;
       me.color = selectedColor;
 
-      // 화면 중앙 기준 초기 위치 배치
-      const w = mapArea.clientWidth;
-      const h = mapArea.clientHeight;
-      me.x = me.targetX = w * 0.5;
-      me.y = me.targetY = h * 0.52;
+      const b = getBounds();
+      me.x = me.targetX = b.w * 0.5;
+      me.y = me.targetY = b.h * 0.54;
 
-      familyMembers[0].x = familyMembers[0].targetX = w * 0.68;
-      familyMembers[0].y = familyMembers[0].targetY = h * 0.28;
-      familyMembers[1].x = familyMembers[1].targetX = w * 0.28;
-      familyMembers[1].y = familyMembers[1].targetY = h * 0.34;
-      familyMembers[2].x = familyMembers[2].targetX = w * 0.64;
-      familyMembers[2].y = familyMembers[2].targetY = h * 0.68;
+      familyMembers[0].x = familyMembers[0].targetX = b.w * 0.72;
+      familyMembers[0].y = familyMembers[0].targetY = b.h * 0.25;
+      familyMembers[1].x = familyMembers[1].targetX = b.w * 0.24;
+      familyMembers[1].y = familyMembers[1].targetY = b.h * 0.34;
+      familyMembers[2].x = familyMembers[2].targetX = b.w * 0.66;
+      familyMembers[2].y = familyMembers[2].targetY = b.h * 0.66;
+
+      [me, ...familyMembers].forEach(p => clampToBounds(p, b));
+      separateCharacters([me, ...familyMembers], b);
 
       createCharacterElement(me, true);
       familyMembers.forEach(m => createCharacterElement(m, false));
@@ -688,7 +724,6 @@
       document.getElementById('setupModal').style.display = 'none';
       isStarted = true;
 
-      // 환영 인사 말풍선
       setTimeout(() => {
         showBubble(familyMembers[0], `${me.name} 왔다! 이쪽으로 와봐~`);
       }, 600);
@@ -700,7 +735,7 @@
     // 캐릭터 DOM 생성
     function createCharacterElement(person, isMe) {
       const el = document.createElement('div');
-      el.className = 'character';
+      el.className = `character ${isMe ? 'is-me' : ''}`;
       el.style.left = `${person.x}px`;
       el.style.top = `${person.y}px`;
 
@@ -752,14 +787,17 @@
     // 맵 클릭/터치 이동
     mapArea.addEventListener('pointerdown', (e) => {
       if (!isStarted) return;
+      const b = getBounds();
       const rect = mapArea.getBoundingClientRect();
-      const x = Math.max(30, Math.min(rect.width - 30, e.clientX - rect.left));
-      const y = Math.max(60, Math.min(rect.height - 95, e.clientY - rect.top));
+      const rawX = e.clientX - rect.left;
+      const rawY = e.clientY - rect.top;
+
+      const x = Math.max(b.minX, Math.min(b.maxX, rawX));
+      const y = Math.max(b.minY, Math.min(b.maxY, rawY));
 
       me.targetX = x;
       me.targetY = y;
 
-      // 터치 지점 애니메이션
       targetRing.style.left = `${x}px`;
       targetRing.style.top = `${y}px`;
       targetRing.classList.remove('animate');
@@ -777,30 +815,63 @@
       keysPressed[e.key.toLowerCase()] = false;
     });
 
-    // 가족 NPC 자연스러운 움직임 (테스트 시뮬레이션용)
+    // 가족 NPC 자연스러운 움직임
     function startNpcWander() {
       setInterval(() => {
-        const w = mapArea.clientWidth;
-        const h = mapArea.clientHeight;
+        const b = getBounds();
         const randomMember = familyMembers[Math.floor(Math.random() * familyMembers.length)];
 
-        // 내 캐릭터와 이미 대화 중이면 도망가지 않게 유지
         const distToMe = Math.hypot(me.x - randomMember.x, me.y - randomMember.y);
         if (distToMe < TALK_RADIUS) return;
 
-        randomMember.targetX = Math.max(50, Math.min(w - 50, randomMember.x + (Math.random() - 0.5) * 160));
-        randomMember.targetY = Math.max(80, Math.min(h - 110, randomMember.y + (Math.random() - 0.5) * 140));
+        let nextX = randomMember.x + (Math.random() - 0.5) * 140;
+        let nextY = randomMember.y + (Math.random() - 0.5) * 120;
+
+        nextX = Math.max(b.minX, Math.min(b.maxX, nextX));
+        nextY = Math.max(b.minY, Math.min(b.maxY, nextY));
+
+        randomMember.targetX = nextX;
+        randomMember.targetY = nextY;
       }, 3200);
     }
 
-    // 메인 게임 루프 (이동 & 근접 거리 계산)
+    // 캐릭터 간 최소 이격 거리 유지 (겹침 방지)
+    function separateCharacters(allPeople, bounds) {
+      for (let i = 0; i < allPeople.length; i++) {
+        for (let j = i + 1; j < allPeople.length; j++) {
+          const a = allPeople[i];
+          const b = allPeople[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < MIN_SEP_DIST) {
+            const safeDist = dist || 0.01;
+            const nx = dx / safeDist;
+            const ny = dy / safeDist;
+            const overlap = (MIN_SEP_DIST - safeDist) * 0.5;
+
+            if (a.id !== 'me') {
+              a.x -= nx * overlap;
+              a.y -= ny * overlap;
+            }
+            if (b.id !== 'me') {
+              b.x += nx * overlap;
+              b.y += ny * overlap;
+            }
+            clampToBounds(a, bounds);
+            clampToBounds(b, bounds);
+          }
+        }
+      }
+    }
+
+    // 메인 게임 루프
     function gameLoop() {
       if (!isStarted) return;
 
-      const w = mapArea.clientWidth;
-      const h = mapArea.clientHeight;
+      const b = getBounds();
 
-      // 키보드 입력 처리
       let keyMoved = false;
       if (keysPressed['arrowup'] || keysPressed['w']) { me.y -= MOVE_SPEED; keyMoved = true; }
       if (keysPressed['arrowdown'] || keysPressed['s']) { me.y += MOVE_SPEED; keyMoved = true; }
@@ -808,22 +879,27 @@
       if (keysPressed['arrowright'] || keysPressed['d']) { me.x += MOVE_SPEED; keyMoved = true; }
 
       if (keyMoved) {
-        me.x = Math.max(30, Math.min(w - 30, me.x));
-        me.y = Math.max(60, Math.min(h - 95, me.y));
+        clampToBounds(me, b);
         me.targetX = me.x;
         me.targetY = me.y;
       } else {
         moveTowardsTarget(me, MOVE_SPEED);
+        clampToBounds(me, b);
       }
+
+      familyMembers.forEach(member => {
+        moveTowardsTarget(member, 1.3);
+        clampToBounds(member, b);
+      });
+
+      separateCharacters([me, ...familyMembers], b);
 
       updatePosition(me);
 
-      // 가족 NPC 이동 및 근접 판정
       const nearbyPeople = [];
       let svgLines = '';
 
       familyMembers.forEach(member => {
-        moveTowardsTarget(member, 1.4);
         updatePosition(member);
 
         const dist = Math.hypot(me.x - member.x, me.y - member.y);
@@ -891,7 +967,6 @@
       showBubble(me, text);
       msgInput.value = '';
 
-      // 테스트용 가족 자동 응답 시뮬레이션
       const responder = currentNearby[0];
       setTimeout(() => {
         const randomReply = responder.replies[Math.floor(Math.random() * responder.replies.length)];
