@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pixel-fam-chat-v1.5.40';
+const CACHE_NAME = 'pixel-fam-chat-v1.3.9';
 const urlsToCache = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
